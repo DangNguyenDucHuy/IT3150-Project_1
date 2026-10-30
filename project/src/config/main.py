@@ -10,6 +10,7 @@ DEBUG = (os.getenv("DEBUG").lower() == "true")
 PRODUCTION_ENV = (os.getenv("PRODUCTION_ENV").lower() == "true")
 FFMPEG_PATH = os.getenv("FFMPEG_PATH")
 YTDLP_VIDEO_RESOLUTION = int(os.getenv("YTDLP_VIDEO_RESOLUTION") or 720)
+ROBOFLOW_API_KEY = os.getenv("ROBOFLOW_API_KEY")
 
 
 
@@ -28,8 +29,10 @@ DATA_SILVER_DIR = os.path.join(DATA_DIR, "silver")
 
 # Folder lv3
 DATA_BRONZE_YOUTUBE_DIR = os.path.join(DATA_BRONZE_DIR, "youtube")
+DATA_BRONZE_ROBOFLOW_DIR = os.path.join(DATA_BRONZE_DIR, "roboflow")
 
 DATA_SILVER_VIDEOS_DIR = os.path.join(DATA_SILVER_DIR, "videos")
+DATA_SILVER_IMAGES_DIR = os.path.join(DATA_SILVER_DIR, "images")
 
 
 

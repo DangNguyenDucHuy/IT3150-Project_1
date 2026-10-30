@@ -7,16 +7,15 @@ dependencies = [
     # Starter pack
     "numpy",
     "matplotlib",
+    "pandas",
+    "dotenv",
 
     # Deeplearning and Computer Vision
     "torch",
     "torchvision",
     "opencv-python",
 
-    # Data processing
-    "pandas",
+    # Third-party libraries
     "yt-dlp[default]",
-
-    # Others
-    "dotenv",
+    "roboflow",
 ]
