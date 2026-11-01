@@ -8,7 +8,7 @@ from typing import Any
 from config import (
     DEBUG, PRODUCTION_ENV, 
     DATA_BRONZE_YOUTUBE_METADATA_PATH,
-    DATA_SILVER_VIDEOS_DIR,
+    DATA_SILVER_YOUTUBE_DIR,
     EXTRACT_FRAME_INTERVAL_SECONDS,
     FRAME_FILENAME_NUMBER_DIGITS,
 )
@@ -88,9 +88,9 @@ def _extract_video_frames(
      
     
     
-def video_preprocessor(
+def youtube_preprocessor(
     input_path: str = DATA_BRONZE_YOUTUBE_METADATA_PATH,
-    output_dir: str = DATA_SILVER_VIDEOS_DIR,
+    output_dir: str = DATA_SILVER_YOUTUBE_DIR,
     save_data: bool = PRODUCTION_ENV,
 ) -> pd.DataFrame:
     # Read input (.csv)

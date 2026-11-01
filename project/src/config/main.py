@@ -31,8 +31,8 @@ DATA_SILVER_DIR = os.path.join(DATA_DIR, "silver")
 DATA_BRONZE_YOUTUBE_DIR = os.path.join(DATA_BRONZE_DIR, "youtube")
 DATA_BRONZE_ROBOFLOW_DIR = os.path.join(DATA_BRONZE_DIR, "roboflow")
 
-DATA_SILVER_VIDEOS_DIR = os.path.join(DATA_SILVER_DIR, "videos")
-DATA_SILVER_IMAGES_DIR = os.path.join(DATA_SILVER_DIR, "images")
+DATA_SILVER_YOUTUBE_DIR = os.path.join(DATA_SILVER_DIR, "youtube")
+DATA_SILVER_ROBOFLOW_DIR = os.path.join(DATA_SILVER_DIR, "roboflow")
 
 
 

@@ -65,11 +65,15 @@ project/
 |-- data/
     |-- sources/                        # Input
         |-- youtube_videos.csv              # Metadata of Youtube data
+        |-- roboflow_images.csv             # Metadata of Roboflow data
         |-- ...                             # Metadata of other sources...
     |-- bronze/                         # Output
         |-- youtube/                        # Output of Youtube collector
             |-- metadata.csv                    # Describe related information when downloading Youtube videos
             |-- [video_id]_[range_idx].mp4  # Downloaded videos, named by Youtube's video id + download range order
+        |-- roboflow/                       # Output of Roboflow collector
+            |-- metadata.csv                    # Describe related information when downloading Roboflow images
+            |-- [dataset_name]/                 # Datasets downloaded from Roboflow
         |-- ...                             # Output of other collectors...
 |-- src/
     |-- config/
@@ -77,6 +81,7 @@ project/
         |-- collector.py                    # Specific config
     |-- collector/
         |-- youtube_collector.py            # Collect data from Youtube
+        |-- roboflow_collector.py           # Collect data from Roboflow
         |-- ...                             # Collect data from other sources...
         |-- utils.py                        # Includes utils, helpers, ...
         |-- run.py                          # Run script - run all the collectors
@@ -91,9 +96,11 @@ project/
   + `frame_positions` - list of list of tuple, each tuple has format `(start_x, end_x, start_y, end_y)` to capture only chessboard
   > Why `list[list[tuple[...]]]`?  
   > --> The first `list` corresponds to download ranges, the second list inside is defined because each frame may has 2 chessboards (2 matches played concurrently) so it define all the positions of chessboards.
++ Roboflow (`data/sources/roboflow_images.csv`):
+  + `workspace`, `project`, `version`, `format` - required information to download Roboflow's datasets
 
 >[!NOTE]
-> This version requires providing `download_ranges` and `frame_positions` manually, which will be detected automatically in later version
+> About Youtube collector, this version requires providing `download_ranges` and `frame_positions` manually, which will be detected automatically in later version
 
 **Run**:
 ```bash
@@ -108,6 +115,9 @@ python -m collector.run
 + Youtube (`data/bronze/youtube/`):
   + `metadata.csv` - describe related information when downloading Youtube videos
   + `[video_id]_[range_idx].mp4` - downloaded videos (`range_idx` corresponds to range `download_ranges_seconds[range_idx]`)
++ Roboflow (`data/bronze/roboflow/`):
+  + `metadata.csv` - describe related information when downloading Roboflow images
+  + `[workspace]_[project]_[version]/` - dataset's name
 
 
 
@@ -118,18 +128,19 @@ project/
 |-- data/
     |-- bronze/                         # Input
         |-- youtube/                        # Youtube collector's output
+        |-- roboflow/                       # Roboflow collector's output
         |-- ...                             # Other collectors' output
     |-- silver/                         # Output
-        |-- videos/                         # Video preprocessor's output
-        |-- images/                         # Image preprocessor's output
-
+        |-- youtube/                        # Youtube preprocessor's output
+        |-- roboflow/                       # Roboflow preprocessor's output
+        |-- ...                             # Other preprocessors' output
 |-- src/
     |-- config/
         |-- main.py                         # General config
         |-- preprocessor.py                 # Specific config
     |-- preprocessor/
-        |-- video_preprocessor.py           # Preprocessing video data
-        |-- image_preprocessor.py           # Preprocessing image data
+        |-- youtube_preprocessor.py         # Preprocessing Youtube data
+        |-- roboflow_preprocessor.py        # Preprocessing Roboflow data
         |-- run.py                          # Run script - run all the preprocessors
 ```
 
@@ -137,6 +148,27 @@ project/
 + Youtube (`data/bronze/youtube/`):
   + `metadata.csv`
   + `[video_id]_[range].mp4`
++ Roboflow (`data/bronze/roboflow/`):
+  + `metadata.csv`
+  + `[dataset_name]/`:
+
+
+>[!NOTE]
+> Currently assume input folder structure:
+
+```bash
+[dataset_name]/
+|-- train/
+    |-- images/
+    |-- labels/
+|-- test/
+    |-- images/
+    |-- labels/
+|-- valid/
+    |-- images/
+    |-- labels/
+|-- data.yaml
+```
 
 **Run**:
 ```bash
@@ -144,9 +176,27 @@ python -m preprocessor.run
 ```
 
 **Output**:
-+ Video (`data/silver/videos/`):
++ Youtube (`data/silver/youtube/`):
   + `metadata.csv` - Describe information of extracted frames
   + `[video_id]_[range_idx]_[subframe_idx]/` - Download video `video_id`, at the download range `range_idx`, and cut out (extract) the partial frame `subframe_idx`. The folder contains ordered images, start from `0000001.png` (7 digits as defined in `config/`)
++ Roboflow (`data/silver/roboflow/`):
+  + `metadata.csv`
+  + `[dataset_name]/`
 
+>[!NOTE]
+> Currently support `yolov8` format, folder structure:
+
+```bash
+[dataset_name]/
+|-- images
+    |-- train/
+    |-- valid/
+    |-- test/
+|-- labels
+    |-- train/
+    |-- valid/
+    |-- test/
+|-- data.yaml
+```
 
 

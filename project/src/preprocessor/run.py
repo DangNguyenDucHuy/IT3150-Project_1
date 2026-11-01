@@ -1,8 +1,11 @@
 from config import PRODUCTION_ENV
-from .video_preprocessor import video_preprocessor
+from .youtube_preprocessor import youtube_preprocessor
+from .roboflow_preprocessor import roboflow_preprocessor
+
 
 def run_preprocessor():
-    video_preprocessor(save_data=PRODUCTION_ENV)
+    youtube_preprocessor(save_data=PRODUCTION_ENV)
+    roboflow_preprocessor(save_data=PRODUCTION_ENV)
 
 
 if __name__ == "__main__":
