@@ -20,8 +20,8 @@ from .utils import (
 
 DATASET_SPLIT_RATIO = {
     "train": 0.8,
-    "valid": 0.0,
-    "test": 0.2,
+    "valid": 0.1,
+    "test": 0.1,
 }
 
 

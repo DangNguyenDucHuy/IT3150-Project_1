@@ -105,6 +105,8 @@ def remap_label_file_classes(
                 continue
             
             numbers[0] = str(new_class_idx)
+            numbers.append("\n")
+
             lines.append(" ".join(numbers))
     
     return lines
