@@ -20,9 +20,9 @@ project/
     |-- setup.md                        # Guide to setup and start this project
 |-- src/                            # Source code - Each subfolder is a partial pipeline
     |-- config/                         # Contains all configs, global constants, schemas, ... of all the pipelines
-    |-- collector/                      # Partial pipeline - collecting data
-    |-- preprocessor/                   # Partial pipeline - preprocessing data
-    |-- featurizer/                     # Partial pipeline - featurizing data
+    |-- collectors/                     # Partial pipeline - collecting data
+    |-- preprocessors/                  # Partial pipeline - preprocessing data
+    |-- featurizers/                    # Partial pipeline - featurizing data
     |-- experiments/                    # Contains all the experiments - each experiment is a partial pipeline
     |-- main.py                         # Main pipeline - which simply run all the partial pipelines
 |-- models/                         # Contains all model weights used
@@ -83,7 +83,7 @@ project/
     |-- config/
         |-- main.py                         # General config
         |-- collector.py                    # Specific config
-    |-- collector/
+    |-- collectors/
         |-- youtube_collector.py            # Collect data from Youtube
         |-- roboflow_collector.py           # Collect data from Roboflow
         |-- ...                             # Collect data from other sources...
@@ -108,7 +108,7 @@ project/
 
 **Run**:
 ```bash
-python -m collector.run
+python -m collectors.run
 ```
 
 >[!NOTE]
@@ -142,7 +142,7 @@ project/
     |-- config/
         |-- main.py                         # General config
         |-- preprocessor.py                 # Specific config
-    |-- preprocessor/
+    |-- preprocessors/
         |-- youtube_preprocessor.py         # Preprocessing Youtube data
         |-- roboflow_preprocessor.py        # Preprocessing Roboflow data
         |-- run.py                          # Run script - run all the preprocessors
@@ -176,7 +176,7 @@ project/
 
 **Run**:
 ```bash
-python -m preprocessor.run
+python -m preprocessors.run
 ```
 
 **Output**:
@@ -220,7 +220,7 @@ project/
     |-- config/
         |-- main.py                         # General config
         |-- featurizer.py                   # Specific config
-    |-- featurizer/
+    |-- featurizers/
         |-- run.py                          # Run script - run all the featurizers
 ```
 
@@ -234,7 +234,7 @@ project/
 
 **Run**:
 ```bash
-python -m preprocessor.run
+python -m featurizers.run
 ```
 
 >[!NOTE]
@@ -278,7 +278,7 @@ project/
     |-- gold/
         |-- dataset_1/                  # Input dataset 
 |-- src/
-    |-- featurizer/
+    |-- featurizers/
         |-- featurizer_1.py                 # Prepare input dataset
     |-- experiments/
         |-- e001_roboflow_yolo/             # Experiment 1
