@@ -2,9 +2,10 @@ import os
 
 from .main import (
     DEBUG, FFMPEG_PATH,
-    CWD, DATA_DIR, DATA_SOURCES_DIR, DATA_BRONZE_DIR, DATA_SILVER_DIR,
+    CWD, DATA_DIR, DATA_SOURCES_DIR, DATA_BRONZE_DIR, DATA_SILVER_DIR, DATA_GOLD_DIR,
     DATA_BRONZE_YOUTUBE_DIR, DATA_BRONZE_ROBOFLOW_DIR, 
     DATA_SILVER_YOUTUBE_DIR, DATA_SILVER_ROBOFLOW_DIR,
+    DATA_GOLD_DATASET_1,
 )
 
 
@@ -20,12 +21,17 @@ def setup_config():
     os.makedirs(DATA_SOURCES_DIR, exist_ok=True)
     os.makedirs(DATA_BRONZE_DIR, exist_ok=True)
     os.makedirs(DATA_SILVER_DIR, exist_ok=True)
+    os.makedirs(DATA_GOLD_DIR, exist_ok=True)
     
     # Folder lv3
     os.makedirs(DATA_BRONZE_YOUTUBE_DIR, exist_ok=True)
     os.makedirs(DATA_BRONZE_ROBOFLOW_DIR, exist_ok=True)
+    
     os.makedirs(DATA_SILVER_YOUTUBE_DIR, exist_ok=True)
     os.makedirs(DATA_SILVER_ROBOFLOW_DIR, exist_ok=True)
+    
+    os.makedirs(DATA_GOLD_DATASET_1, exist_ok=True)
+    
 
     
     if DEBUG:

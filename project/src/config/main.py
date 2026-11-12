@@ -21,11 +21,14 @@ CWD = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 # Folder lv1
 DATA_DIR = os.path.join(CWD, "data")
+MODELS_DIR = os.path.join(CWD, "models")
+RESULTS_DIR = os.path.join(CWD, "results")
 
 # Folder lv2
 DATA_SOURCES_DIR = os.path.join(DATA_DIR, "sources")
 DATA_BRONZE_DIR = os.path.join(DATA_DIR, "bronze")
 DATA_SILVER_DIR = os.path.join(DATA_DIR, "silver")
+DATA_GOLD_DIR = os.path.join(DATA_DIR, "gold")
 
 # Folder lv3
 DATA_BRONZE_YOUTUBE_DIR = os.path.join(DATA_BRONZE_DIR, "youtube")
@@ -34,5 +37,6 @@ DATA_BRONZE_ROBOFLOW_DIR = os.path.join(DATA_BRONZE_DIR, "roboflow")
 DATA_SILVER_YOUTUBE_DIR = os.path.join(DATA_SILVER_DIR, "youtube")
 DATA_SILVER_ROBOFLOW_DIR = os.path.join(DATA_SILVER_DIR, "roboflow")
 
+DATA_GOLD_DATASET_1 = os.path.join(DATA_GOLD_DIR, "dataset_1")
 
 

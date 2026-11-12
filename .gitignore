@@ -18,3 +18,5 @@ project/src/xiangqi_detector.egg-info
 project/data/bronze
 project/data/silver
 project/data/gold
+project/models
+project/results
