@@ -1,12 +1,9 @@
 import os
 from .main import DATA_SILVER_YOUTUBE_DIR, DATA_SILVER_ROBOFLOW_DIR
 
-EXTRACT_FRAME_INTERVAL_SECONDS = 1
-FRAME_FILENAME_NUMBER_DIGITS = 7
 
-DATA_SILVER_YOUTUBE_METADATA_PATH = os.path.join(DATA_SILVER_YOUTUBE_DIR, "metadata.csv")
-DATA_SILVER_ROBOFLOW_METADATA_PATH = os.path.join(DATA_SILVER_ROBOFLOW_DIR, "metadata.csv")
 
+# === General
 
 # NOTE: Mapping from raw datasets' diffrent classes to consistent classes
 CLASS_ALIASES: dict[str, list[str]] = {
@@ -25,4 +22,22 @@ CLASS_ALIASES: dict[str, list[str]] = {
     "red_cannon": ["red_cannon", "red-cannon"],
     "red_soldier": ["red_soldier", "red-soldier"],
 }
+CLASS_INDEX_TO_NAME = list(CLASS_ALIASES.keys())
+
+
+
+# === YOUTUBE
+
+EXTRACT_FRAME_INTERVAL_SECONDS = 1
+FRAME_FILENAME_NUMBER_DIGITS = 7
+
+DATA_SILVER_YOUTUBE_FRAMES_DIR = os.path.join(DATA_SILVER_YOUTUBE_DIR, "frames")
+DATA_SILVER_YOUTUBE_ANNOTATIONS_DIR = os.path.join(DATA_SILVER_YOUTUBE_DIR, "annotations")
+DATA_SILVER_YOUTUBE_METADATA_PATH = os.path.join(DATA_SILVER_YOUTUBE_DIR, "metadata.csv")
+
+
+
+# === ROBOFLOW
+
+DATA_SILVER_ROBOFLOW_METADATA_PATH = os.path.join(DATA_SILVER_ROBOFLOW_DIR, "metadata.csv")
 

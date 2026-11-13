@@ -20,6 +20,7 @@ project/
     |-- setup.md                        # Guide to setup and start this project
 |-- src/                            # Source code - Each subfolder is a partial pipeline
     |-- config/                         # Contains all configs, global constants, schemas, ... of all the pipelines
+    |-- helpers/                        # Contain helpers - run independently, each helper supports a specific demand
     |-- collectors/                     # Partial pipeline - collecting data
     |-- preprocessors/                  # Partial pipeline - preprocessing data
     |-- featurizers/                    # Partial pipeline - featurizing data
@@ -30,14 +31,28 @@ project/
 ```
 
 
+
 ## 3. Main pipeline
 
-### Run
+### Run main pipeline (all partial pipelines)
 
 ```bash
 cd project
 python -m src.main
 ```
+
+## Run helpers
+
+```bash
+cd project
+python -m src.helpers.[filename]
+```
+
+`[filename]` supported: `annotator`
+
+>[!NOTE]
+> `filename` is the name of a specific file (without extension) in folder `src/helpers/`
+
 
 
 ## 4. Partial pipelines
@@ -182,7 +197,11 @@ python -m preprocessors.run
 **Output**:
 + Youtube (`data/silver/youtube/`):
   + `metadata.csv` - Describe information of extracted frames
-  + `[video_id]_[range_idx]_[subframe_idx]/` - Download video `video_id`, at the download range `range_idx`, and cut out (extract) the partial frame `subframe_idx`. The folder contains ordered images, start from `0000001.png` (7 digits as defined in `config/`)
+  + `frames/`:
+    + `[video_id]_[range_idx]_[subframe_idx]/` - Download video `video_id`, at the download range `range_idx`, and cut out (extract) the partial frame `subframe_idx`. The folder contains ordered images, start from `0000001.png` (7 digits as defined in `config/`)
+  + `annotations/`:
+    + Use the `annotator` helper to annotate the frames
+    + `[video_id]_[range_idx]_[subframe_idx]/` (same as `frames/`), mapping filenames from `frames/` (e.g. `0000001.txt`) 
 + Roboflow (`data/silver/roboflow/`):
   + `metadata.csv`
   + `[dataset_name]/`

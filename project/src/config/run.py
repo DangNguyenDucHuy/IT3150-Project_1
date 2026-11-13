@@ -8,6 +8,10 @@ from .main import (
     DATA_GOLD_DATASET_1,
 )
 
+from .preprocessor import (
+    DATA_SILVER_YOUTUBE_FRAMES_DIR, DATA_SILVER_YOUTUBE_ANNOTATIONS_DIR,
+)
+
 
 
 def setup_config():
@@ -31,6 +35,10 @@ def setup_config():
     os.makedirs(DATA_SILVER_ROBOFLOW_DIR, exist_ok=True)
     
     os.makedirs(DATA_GOLD_DATASET_1, exist_ok=True)
+    
+    # Others
+    os.makedirs(DATA_SILVER_YOUTUBE_FRAMES_DIR, exist_ok=True)
+    os.makedirs(DATA_SILVER_YOUTUBE_ANNOTATIONS_DIR, exist_ok=True)
     
 
     
