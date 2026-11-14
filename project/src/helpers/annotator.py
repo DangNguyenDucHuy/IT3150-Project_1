@@ -26,6 +26,25 @@ HOTKEY_CLASSIFY = "c"
 EDIT_MOUSE_MARGIN = 10
 
 
+class Features:
+    # Problem: Boxes may overlap each others, hard to draw exactly current box
+    # Solution: Hide other boxes while drawing current boxes
+    HIDE_OTHERS = "hide_others"
+    
+    # Problem: After each move, only 1-2 pieces changed, and the others (~30 pieces) stay still
+    # Solution: Copy boxes from previous image if current image hasn't been annotated yet
+    PREV_DUPLICATE = "prev_duplicate"   
+
+
+# Add/remove features by commenting
+FEATURES = [
+    Features.HIDE_OTHERS,
+    Features.PREV_DUPLICATE,
+]
+
+
+
+
 # === Constants
 CV2_WINDOW_NAME = "Annotator"
 
@@ -68,6 +87,7 @@ is_next = False
 is_prev = False
 is_exit = False
 is_label_hidden = False
+is_drawing = False
 
 start_point: tuple[int, int] = None
 end_point: tuple[int, int] = None
@@ -128,7 +148,7 @@ def _edit_box(mouse_pos: tuple[int, int]):
     cur_box = (cls, x1, y1, x2, y2)
 
 def _cv2_mouse_callback(event, x, y, flags, param):
-    global mode, cur_box, start_point, end_point, editing_edge
+    global mode, cur_box, start_point, end_point, editing_edge, is_drawing
     
     cur_cls = None if cur_box is None else cur_box[0]
 
@@ -136,9 +156,8 @@ def _cv2_mouse_callback(event, x, y, flags, param):
         if event == cv2.EVENT_LBUTTONDOWN:
             start_point = (x, y)
             end_point = (x, y)
-        elif event == cv2.EVENT_MOUSEMOVE:
-            if start_point is None: 
-                return
+            is_drawing = True
+        elif event == cv2.EVENT_MOUSEMOVE and is_drawing:
             end_point = (x, y)
             cur_box = (cur_cls, start_point[0], start_point[1], end_point[0], end_point[1])
         elif event == cv2.EVENT_LBUTTONUP:
@@ -146,15 +165,18 @@ def _cv2_mouse_callback(event, x, y, flags, param):
             cur_box = (cur_cls, start_point[0], start_point[1], end_point[0], end_point[1])
             start_point = None
             end_point = None
+            is_drawing = False
     
     if mode == Mode.EDIT:
         if event == cv2.EVENT_LBUTTONDOWN:
             editing_edge = _get_nearest_edge((x, y))
-        elif event == cv2.EVENT_MOUSEMOVE:
+            is_drawing = True
+        elif event == cv2.EVENT_MOUSEMOVE and is_drawing:
             _edit_box((x, y))
         elif event == cv2.EVENT_LBUTTONUP:
             _edit_box((x, y))
             editing_edge = None
+            is_drawing = False
 
 
 cv2.namedWindow(CV2_WINDOW_NAME)
@@ -319,7 +341,7 @@ def _annotate_image(
     saved_boxes: list[BoxType] = [],
     title: str = CV2_WINDOW_NAME,
 ) -> list[BoxType]:
-    global cur_box, mode, editing_box_idx, is_next, is_prev, is_exit, is_label_hidden
+    global cur_box, mode, editing_box_idx, is_next, is_prev, is_exit, is_label_hidden, is_drawing
     
     boxes = saved_boxes.copy()
     
@@ -332,9 +354,14 @@ def _annotate_image(
             if mode == Mode.EDIT and idx == editing_box_idx and cur_box is not None:
                 boxes[idx] = cur_box
                 _cv2_draw_box(display, boxes[idx], is_selected=True)
+                continue
+            
+            # Hide other boxes while drawing
+            if Features.HIDE_OTHERS in FEATURES and is_drawing:
+                continue
+
             # Draw normal boxes
-            else:
-                _cv2_draw_box(display, box)
+            _cv2_draw_box(display, box)
         
         # Draw current box
         if mode == Mode.DRAW and cur_box is not None:
@@ -478,29 +505,33 @@ def run_annotator(
 [INFO] Annotator guide (and hotkeys)
 + Classes:
     - {"\n    - ".join([f"{idx} - {name}" for idx, name in enumerate(CLASS_INDEX_TO_NAME)])}
-+ Change mode: Draw ({HOTKEY_DRAW}) | Edit ({HOTKEY_EDIT})
-+ Actions: 
-    1. Draw mode ({HOTKEY_DRAW}):
-    - Draw box using mouse
-    - Classify box ("0" - "9" and "Backspace") 
-    - Confirm boxes ("Enter")
-    - Delete current box ("Delete")
-    - Move to previous (left arrow) / next (right arrow) image
-    2. Edit mode ({HOTKEY_EDIT})
-    - Select previous (left arrow) / next (right arrow) box
-    - Resize edges or move box using mouse
-    - Delete selected box ("Delete")
-+ Other commands:
-    - Toggle show/hide labels ({HOTKEY_HIDE})
-    - Exit annotator (esc)
++ Features (automatically):
+    - Hide others: Hide other boxes while drawing box
+    - Prev Duplicate: Copy previous boxes if current image hasn't been annotated yet
++ Actions (manually): 
+    1. Change mode: 
+        - Draw ({HOTKEY_DRAW}) 
+        - Edit ({HOTKEY_EDIT})
+    2. Draw mode ({HOTKEY_DRAW}):
+        - Draw box using mouse
+        - Classify box ("0" - "9" and "Backspace") 
+        - Confirm boxes ("Enter")
+        - Delete current box ("Delete")
+        - Move to previous (left arrow) / next (right arrow) image
+    3. Edit mode ({HOTKEY_EDIT})
+        - Select previous (left arrow) / next (right arrow) box
+        - Resize edges or move box using mouse
+        - Delete selected box ("Delete")
+    4. Other commands:
+        - Toggle show/hide labels ({HOTKEY_HIDE})
+        - Exit annotator (esc)
         """)
     
     
     filenames = list(os.listdir(input_images_dir))
     filename_idx = 0
 
-    if DEBUG:
-        filename_idx = 4
+    prev_boxes = []
     
     while 0 <= filename_idx < len(filenames):
         filename = filenames[filename_idx]
@@ -517,9 +548,20 @@ def run_annotator(
                 print(f"[Warning] Image not found: {filename}")
             continue
         
-        # Annotate
+        # Get saved boxes
         saved_boxes = _get_annotation(label_path, image_size)
+
+        if Features.PREV_DUPLICATE in FEATURES:
+            if not os.path.exists(label_path):
+                saved_boxes = prev_boxes.copy()
+        
+        # Annotating
         boxes = _annotate_image(image, saved_boxes, f"{filename} (Image count: {filename_idx+1}/{len(filenames)})")
+        
+        if Features.PREV_DUPLICATE in FEATURES:
+            prev_boxes = boxes.copy()
+
+        # Convert to label text
         label_text = _generate_label(boxes, image_size)
 
         # Save labels (annotations)
