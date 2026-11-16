@@ -1,3 +1,0 @@
-
-RANDOM_SEED = 36
-

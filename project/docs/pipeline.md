@@ -48,7 +48,7 @@ cd project
 python -m src.helpers.[filename]
 ```
 
-`[filename]` supported: `annotator`
+`[filename]` supported: `annotator`, `image_visualizer`
 
 >[!NOTE]
 > `filename` is the name of a specific file (without extension) in folder `src/helpers/`
@@ -267,64 +267,21 @@ python -m featurizers.run
 
 ### 5. Experiments
 
-```bash
-project/
-|-- data/
-    |-- gold/                           # Featurizers' outputs
-        |-- ...
-|-- src/
-    |-- config/
-        |-- main.py                         # General config
-        |-- experiments.py                  # Specific config
-    |-- experiments/                    # All experiments implemented here
-        |-- ...
-```
+Datasets in `project/data/gold/` are uploaded to Google Drive [[1]](#references)
 
-**Shared Configs**: `RANDOM_SEED`
+Then all experiments are implemented in Google Colab [[2]](#references)
+
+Models and experiments' results are also saved to Google Drive [[1]](#references)
 
 
->[!NOTE]
-> This module contains all the implementation of experiments (R&D)
 
 
-#### 5.1. Experiment 1 - Roboflow dataset + YOLO model
 
-**ID**: `E001`
 
-```bash
-project/
-|-- data/
-    |-- gold/
-        |-- dataset_1/                  # Input dataset 
-|-- src/
-    |-- featurizers/
-        |-- featurizer_1.py                 # Prepare input dataset
-    |-- experiments/
-        |-- e001_roboflow_yolo/             # Experiment 1
-```
+## References
 
-**Run**:
-```bash
-python -m experiments.e001_roboflow_yolo.run
-```
+| No. | Name | Ref |
+|:-:|:-:|:--|
+| 1 | Google Drive | https://drive.google.com/drive/u/0/folders/1lt-npBGWZlPQfo1G_3SNDTTRP20PAyAL |
+| 2 | Google Colab | https://colab.research.google.com/drive/1pycvfXUUVgcEoQHjlTs-WJn1wHiR-9nP?usp=sharing |
 
-**Input**: `data/gold/dataset_1/`
-
-**Implement**:
-+ Model: Ultralytics pretrained YOLOv8n 
-+ Datasets: Roboflow 
-  + Source 1: viktor-ng, chinese-chess-rtpmq, version 1, yolov8 format
-    + Split ratio (train/test/val) = $8/1/1$
-+ Training hyperparameters:
-  + Device: `CPU`
-  + Epochs: $20$
-  + Optimizer: YOLO default
-  + Learning rate: YOLO default
-  + Other model configs:
-    + Image size: $640$
-    + Batch: $4$
-
-**Output**: `results/e001_roboflow_yolo/runs/<RUN_NAME>`
-
->[!NOTE]
-> TODO: `RUN_NAME` is defined manually for now
