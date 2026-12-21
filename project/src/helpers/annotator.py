@@ -94,6 +94,9 @@ editing_box_idx = 0
 # === Setup
 def _get_nearest_edge(mouse_pos: tuple[int, int]):
     global cur_box
+    
+    if cur_box is None:
+        return None
 
     _, x1, y1, x2, y2 = cur_box
     mx, my = mouse_pos
@@ -296,7 +299,10 @@ def _annotate_image(
             if mode == Mode.EDIT:
                 editing_box_idx += 1
                 if editing_box_idx >= len(boxes): editing_box_idx = 0
-                cur_box = boxes[editing_box_idx]
+                if len(boxes) == 0:
+                    cur_box = None
+                else:
+                    cur_box = boxes[editing_box_idx]
             # Move to previous image
             else:
                 is_next = True
@@ -310,6 +316,8 @@ def _annotate_image(
                     cur_box = None
                 else:
                     editing_box_idx -= 1
+                    if editing_box_idx < 0:
+                        editing_box_idx = len(boxes) - 1
                     cur_box = boxes[editing_box_idx]
             if mode == Mode.DRAW:
                 cur_box = None
@@ -375,6 +383,10 @@ def run_annotator(
     
     filenames = list(os.listdir(input_images_dir))
     filename_idx = 0
+    
+    if DEBUG:
+        # Current annotating image
+        filename_idx = 5828
 
     prev_boxes = []
     

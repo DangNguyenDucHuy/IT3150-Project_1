@@ -4,7 +4,7 @@ from .roboflow_preprocessor import roboflow_preprocessor
 
 
 def run_preprocessor():
-    youtube_preprocessor(save_data=PRODUCTION_ENV)
+    # youtube_preprocessor(save_data=PRODUCTION_ENV)
     roboflow_preprocessor(save_data=PRODUCTION_ENV)
 
 
