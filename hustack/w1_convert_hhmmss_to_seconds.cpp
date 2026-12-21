@@ -1,47 +1,34 @@
-#include<bits/stdc++.h>
+#include <iostream>
+#include <string>
 using namespace std;
 
-string s;
-
-int convertTimeStringToInt(string t) {
-    if (t.length() != 2) return -1;
-    char c1 = t[0], c2 = t[1];
-    if (c1 < '0' || c1 > '9' || c2 < '0' || c2 > '9') return -1;
-    int i1 = c1 - '0', i2 = c2 - '0';
-    return i1 * 10 + i2;
-}
-
-int convertTimeFormat(string t) {
-    if (t.length() != 8) return -1;
-    if (t[2] != ':' || t[5] != ':') return -1;
-
-    string shh = t.substr(0, 2);
-    string smm = t.substr(3, 2);
-    string sss = t.substr(6, 2);
-
-    int hh = convertTimeStringToInt(shh);
-    int mm = convertTimeStringToInt(smm);
-    int ss = convertTimeStringToInt(sss);
-
-    if (hh < 0 || mm < 0 || ss < 0) return -1;
-
-    int totalTime = hh * 3600 + mm * 60 + ss;
-    return totalTime;
-}
-
 int main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-
     string s;
     cin >> s;
 
-    int result = convertTimeFormat(s);
+    if (s.length() != 8 || s[2] != ':' || s[5] != ':') {
+        cout << "INCORRECT";
+        return 0;
+    }
 
-    if (result < 0) {
+    // Check that all other characters are digits
+    for (int i = 0; i < 8; i++) {
+        if (i == 2 || i == 5) continue;
+
+        if (s[i] < '0' || s[i] > '9') {
+            cout << "INCORRECT";
+            return 0;
+        }
+    }
+
+    int hh = stoi(s.substr(0, 2));
+    int mm = stoi(s.substr(3, 2));
+    int ss = stoi(s.substr(6, 2));
+
+    if (hh > 23 || mm > 59 || ss > 59) {
         cout << "INCORRECT";
     } else {
-        cout << result;
+        cout << hh * 3600 + mm * 60 + ss;
     }
 
     return 0;

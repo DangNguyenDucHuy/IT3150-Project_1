@@ -1,0 +1,22 @@
+[project]
+name = "xiangqi-detector"
+version = "1.0.0"
+description = "A pipeline to detect Xiangqi pieces"
+requires-python = ">=3.11"
+dependencies = [
+    # Starter pack
+    "numpy",
+    "matplotlib",
+    "pandas",
+    "dotenv",
+
+    # Deeplearning and Computer Vision
+    "torch",
+    "torchvision",
+    "opencv-python",
+
+    # Third-party libraries
+    "yt-dlp[default]",
+    "roboflow",
+    "ultralytics",
+]
